@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://mrbj0enbb83q"]
+
+[ext_resource type="Script" uid="uid://k6t6wmfdffm" path="res://Scripts/Player.gd" id="1_kyqiw"]
+[ext_resource type="Texture2D" uid="uid://bu30p5r006tba" path="res://Stuff/Images/icon.svg" id="2_gntrk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ns6mf"]
+radius = 24.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ns6mf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gntrk")
+}],
+"loop": 1,
+"name": &"Walk",
+"speed": 5.0
+}]
+
+[node name="Player" type="CharacterBody2D" unique_id=399982690 node_paths=PackedStringArray("DashTimer", "GlideTimer", "UnderRay", "Sprite", "ScreenNotifier")]
+script = ExtResource("1_kyqiw")
+DashTimer = NodePath("DashTimer")
+GlideTimer = NodePath("GlideTimer")
+UnderRay = NodePath("Under")
+Sprite = NodePath("Sprite2D")
+ScreenNotifier = NodePath("VisibleOnScreenNotifier2D")
+metadata/_custom_type_script = "uid://k6t6wmfdffm"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1416147153]
+shape = SubResource("CircleShape2D_ns6mf")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1743478209]
+scale = Vector2(0.35, 0.35)
+sprite_frames = SubResource("SpriteFrames_ns6mf")
+animation = &"Walk"
+
+[node name="DashTimer" type="Timer" parent="." unique_id=711359619]
+
+[node name="GlideTimer" type="Timer" parent="." unique_id=1153793157]
+
+[node name="Under" type="RayCast2D" parent="." unique_id=1140422227]
+position = Vector2(0, 24)
+target_position = Vector2(-40, 35)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=386917938]
+position = Vector2(-16, -16)
+rect = Rect2(-10, -10, 52, 52)
