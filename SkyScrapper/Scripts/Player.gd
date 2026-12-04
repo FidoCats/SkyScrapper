@@ -11,13 +11,14 @@ signal Died
 @export var DashVelocity: float = 550.0
 @export var GlideTime: float = 1.0
 @export var DashCD: float = 0.5
-@export var RespawnPos: Vector2 = Vector2(0,0)
+@export var RespawnPos: Vector2 = Vector2(500,500)
 @export_category("Nodes")
 @export var DashTimer: Timer
 @export var GlideTimer: Timer
 @export var UnderRay: RayCast2D
 @export var Sprite: AnimatedSprite2D
 @export var ScreenNotifier: VisibleOnScreenNotifier2D
+@export var Camera: Camera2D
 
 var Direction: float = 1
 
@@ -54,9 +55,12 @@ func _physics_process(_delta: float) -> void:
 	if is_on_floor() and GlideTimer.time_left != GlideTime:
 		GlideReset()
 	
+	if Camera:
+		MoveCamera()
+	
 	## Input
 	if CanMove:
-		if Input.is_action_just_pressed("space") and UnderRay.get_collider() != null:
+		if Input.is_action_just_pressed("space") and UnderRay.get_collider() != null or Input.is_action_just_pressed("space") and is_on_floor():
 			Jump()
 			#print("JUMP PRESSED")
 		if Input.is_action_pressed("dash") and CanDash:
@@ -80,6 +84,7 @@ func Movement(_delta: float):
 	if InputDirection != 0.0:
 		Direction = InputDirection
 		velocity.x = Direction * Speed
+		#Sprite.flip_h = Direction
 	else:
 		velocity.x = lerp(velocity.x, 0.0, _delta * 5.5 * (Speed / 100)) #move_toward(velocity.x,0.0, _delta)
 	
@@ -89,10 +94,10 @@ func Movement(_delta: float):
 	
 	if velocity.x > 0:
 		UnderRay.target_position.x = -40
-		Sprite.flip_h = false
+		Sprite.flip_h = true
 	elif velocity.x < 0:
 		UnderRay.target_position.x = 40
-		Sprite.flip_h = true
+		Sprite.flip_h = false
 	
 	#print(InputDirection)
 	
@@ -138,6 +143,11 @@ func Glide():
 		GlideTimer.stop()
 		print("Nevermore!")
 	print("Glide Left: ", GlideLeft)
+
+
+
+func MoveCamera():
+	Camera.position.x = lerp(Camera.position.x, (150 * Direction), 1.85 * get_process_delta_time())
 
 
 
