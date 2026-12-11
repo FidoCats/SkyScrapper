@@ -6,19 +6,26 @@ class_name Player
 signal Died
 
 @export_category("Properties")
-@export var Speed: float = 200.0
+@export var BaseSpeed: float  = 200.0
+@export var CrouchSpeed: float = 125.0
+@export var Speed: float = 0
 @export var JumpVelocity: float = 250.0
-@export var DashVelocity: float = 550.0
+@export var DashVelocity: float = 750.0
 @export var GlideTime: float = 1.0
 @export var DashCD: float = 0.5
-@export var RespawnPos: Vector2 = Vector2(500,500)
+@export var RespawnPos: Vector2 = Vector2(0,0)
 @export_category("Nodes")
+@export var CollisionShape: CollisionShape2D
+@export var CrouchCollisionShape: CollisionShape2D
 @export var DashTimer: Timer
 @export var GlideTimer: Timer
 @export var UnderRay: RayCast2D
 @export var Sprite: AnimatedSprite2D
 @export var ScreenNotifier: VisibleOnScreenNotifier2D
 @export var Camera: Camera2D
+@export var Menu: Panel
+@export var QuitButton: Button
+@export var ContinueButton: Button
 
 var Direction: float = 1
 
@@ -33,12 +40,23 @@ var DesiredGravity: Vector2
 
 var IsDead: bool = false
 var IsJumping: bool = false
+var IsDashing: bool = false
+var IsCrouching: bool = false
 
 
 
 func _ready() -> void:
+	QuitButton.pressed.connect(Quit)
+	ContinueButton.pressed.connect(CloseMenu)
+	
+	
+	
 	Gravity = Vector2(0.0, 9.0)#9.8) #get_gravity()
 	DesiredGravity = Gravity
+	Speed = BaseSpeed
+	
+	if RespawnPos == Vector2(0,0):
+		RespawnPos = global_position
 	
 	UpdateTimers()
 
@@ -58,6 +76,9 @@ func _physics_process(_delta: float) -> void:
 	if Camera:
 		MoveCamera()
 	
+	if Input.is_action_just_pressed("ui_cancel"):
+		CloseMenu()
+	
 	## Input
 	if CanMove:
 		if Input.is_action_just_pressed("space") and UnderRay.get_collider() != null or Input.is_action_just_pressed("space") and is_on_floor():
@@ -73,6 +94,13 @@ func _physics_process(_delta: float) -> void:
 				GlideTimer.stop()
 		if Input.is_action_just_released("space") and not IsJumping:
 			DesiredGravity = Gravity
+		if Input.is_action_pressed("Crouch") and velocity.x != 0:
+			Crouch()
+		if Input.is_action_pressed("Crouch") and velocity.x == 0:
+			velocity.y += Gravity.y * 2 
+		
+		if Input.is_action_just_released("Crouch"):
+			UnCrouch()
 	
 	move_and_slide()
 
@@ -119,12 +147,27 @@ func Jump():
 func Dash():
 	if CanDash:
 		CanDash = false
+		IsDashing = true
 		velocity.x += velocity.x + DashVelocity * Direction
 		move_and_slide()
 		DashTimer.start()
 		await DashTimer.timeout
+		IsDashing = false
 		CanDash = true
 		print("CAN NOW DASH")
+
+
+
+func Crouch():
+	IsCrouching = true
+	Speed = CrouchSpeed
+	CollisionShape.disabled = IsCrouching
+	CrouchCollisionShape.disabled = !IsCrouching
+func UnCrouch():
+	IsCrouching = false
+	Speed = BaseSpeed
+	CollisionShape.disabled = IsCrouching
+	CrouchCollisionShape.disabled = !IsCrouching
 
 
 
@@ -164,23 +207,25 @@ func GlideReset():
 
 
 func Death():
-	IsDead = true
-	CanMove = false
-	Sprite.animation = "Death"
-	Sprite.play()
-	print("Dead.")
-	#while not Input.is_action_pressed("space") and IsDead:
-		#if Input.is_action_just_pressed("space"):
-			#print("No longer dead!")
-			#Respawn()
-			#break
-	await get_tree().create_timer(1).timeout
-	Respawn()
+	if not IsDashing:
+		IsDead = true
+		CanMove = false
+		Sprite.animation = "Death"
+		Sprite.play()
+		print("Dead.")
+		#while not Input.is_action_pressed("space") and IsDead:
+			#if Input.is_action_just_pressed("space"):
+				#print("No longer dead!")
+				#Respawn()
+				#break
+		await get_tree().create_timer(1).timeout
+		Respawn()
 
 
 
 func Respawn():
 	IsDead = false
+	IsDashing = false
 	CanMove = true
 	global_position = RespawnPos
 	Direction = 1
@@ -189,3 +234,13 @@ func Respawn():
 	Sprite.play()
 	Died.emit()
 	print("Respawned")
+
+
+
+func CloseMenu():
+	Menu.visible = !Menu.visible
+
+
+
+func Quit():
+	get_tree().change_scene_to_file("res://Scenes/MainMenu.tscn")

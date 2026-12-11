@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://2mjx3ht8qsg"]
+
+[ext_resource type="Script" uid="uid://b855psycpuyox" path="res://Scripts/MainMenu.gd" id="1_8saeu"]
+[ext_resource type="Texture2D" uid="uid://rjkjqa0a8pyn" path="res://Stuff/Images/WillyGame Background Prototype.png" id="2_ghw46"]
+[ext_resource type="Theme" uid="uid://buspnu7hmti0j" path="res://Stuff/Themes/Glass.tres" id="3_df05h"]
+
+[node name="MainMenu" type="Node2D" unique_id=1713553638 node_paths=PackedStringArray("PlayButton", "QuitButton", "Background", "Camera", "LevelList")]
+script = ExtResource("1_8saeu")
+PlayButton = NodePath("Camera2D/Buttons/Play")
+QuitButton = NodePath("Camera2D/Buttons/Quit")
+Background = NodePath("WillyGameBackgroundPrototype")
+Camera = NodePath("Camera2D")
+LevelList = NodePath("Camera2D/LevelList")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=682463149]
+position = Vector2(960, 552)
+
+[node name="LevelList" type="ItemList" parent="Camera2D" unique_id=523753293]
+z_index = -1
+offset_left = -1016.0
+offset_top = -552.0
+offset_right = -476.0
+offset_bottom = -232.0
+theme = ExtResource("3_df05h")
+max_columns = 4
+
+[node name="Buttons" type="Panel" parent="Camera2D" unique_id=1575445663]
+z_index = 1
+offset_left = -1016.0
+offset_top = -552.0
+offset_right = -560.0
+offset_bottom = 536.0
+theme = ExtResource("3_df05h")
+
+[node name="Play" type="Button" parent="Camera2D/Buttons" unique_id=530185462]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 80.0
+offset_right = 412.0
+offset_bottom = 248.0
+theme = ExtResource("3_df05h")
+text = "Play"
+
+[node name="Quit" type="Button" parent="Camera2D/Buttons" unique_id=1057755284]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 328.0
+offset_right = 412.0
+offset_bottom = 496.0
+theme = ExtResource("3_df05h")
+text = "Quit"
+
+[node name="WillyGameBackgroundPrototype" type="Sprite2D" parent="." unique_id=523020691]
+z_index = -7
+position = Vector2(960, 544)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("2_ghw46")

@@ -19,9 +19,12 @@ func _ready() -> void:
 
 
 func Touched(_Body):
-	var FinalTime = TIME
-	print(FinalTime)
-	LABEL.text = str(FinalTime)
+	if _Body.is_in_group("Player"):
+		var FinalTime = TIME
+		print(FinalTime)
+		LABEL.text = str(FinalTime)
+		await get_tree().create_timer(1.5).timeout
+		get_tree().change_scene_to_file("res://Scenes/MainMenu.tscn")
 
 
 

@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://mrbj0enbb83q"]
 
 [ext_resource type="Script" uid="uid://k6t6wmfdffm" path="res://Scripts/Player.gd" id="1_kyqiw"]
+[ext_resource type="Theme" uid="uid://buspnu7hmti0j" path="res://Stuff/Themes/Glass.tres" id="3_dewec"]
 [ext_resource type="Texture2D" uid="uid://cg6l8p56tbj3f" path="res://Stuff/Images/WillyIdle1.png" id="3_gntrk"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ns6mf"]
 radius = 24.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5ixxa"]
+radius = 16.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_dewec"]
 animations = [{
@@ -25,19 +29,29 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Player" type="CharacterBody2D" unique_id=399982690 node_paths=PackedStringArray("DashTimer", "GlideTimer", "UnderRay", "Sprite", "ScreenNotifier", "Camera")]
+[node name="Player" type="CharacterBody2D" unique_id=399982690 node_paths=PackedStringArray("CollisionShape", "CrouchCollisionShape", "DashTimer", "GlideTimer", "UnderRay", "Sprite", "ScreenNotifier", "Camera", "Menu", "QuitButton", "ContinueButton") groups=["Player"]]
 script = ExtResource("1_kyqiw")
+CollisionShape = NodePath("CollisionShape2D")
+CrouchCollisionShape = NodePath("CrouchCollisionShape2D")
 DashTimer = NodePath("DashTimer")
 GlideTimer = NodePath("GlideTimer")
 UnderRay = NodePath("Under")
 Sprite = NodePath("Sprite")
 ScreenNotifier = NodePath("VisibleOnScreenNotifier2D")
 Camera = NodePath("Camera2D")
+Menu = NodePath("Camera2D/Menu")
+QuitButton = NodePath("Camera2D/Menu/Quit")
+ContinueButton = NodePath("Camera2D/Menu/Continue")
 metadata/_custom_type_script = "uid://k6t6wmfdffm"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1416147153]
 z_index = 2
 shape = SubResource("CircleShape2D_ns6mf")
+
+[node name="CrouchCollisionShape2D" type="CollisionShape2D" parent="." unique_id=1749131402]
+z_index = 2
+position = Vector2(0, 8)
+shape = SubResource("CircleShape2D_5ixxa")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1635939391]
 z_index = 1
@@ -60,3 +74,39 @@ rect = Rect2(-10, -10, 52, 52)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1773855124]
 zoom = Vector2(1.25, 1.25)
+
+[node name="Menu" type="Panel" parent="Camera2D" unique_id=1796828270]
+visible = false
+z_index = 3
+offset_left = -160.0
+offset_top = -128.0
+offset_right = 160.0
+offset_bottom = 112.0
+theme = ExtResource("3_dewec")
+
+[node name="Quit" type="Button" parent="Camera2D/Menu" unique_id=192535834]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 154.0
+offset_right = 201.0
+offset_bottom = 203.0
+text = "Quit"
+
+[node name="Continue" type="Button" parent="Camera2D/Menu" unique_id=1121234099]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 96.0
+offset_right = 242.0
+offset_bottom = 145.0
+text = "Continue"
+
+[node name="QuitLabel" type="Label" parent="Camera2D/Menu" unique_id=303537843]
+layout_mode = 0
+offset_left = -16.0
+offset_top = 16.0
+offset_right = 360.0
+offset_bottom = 89.0
+theme_override_font_sizes/font_size = 25
+text = "Do you wish to end the journey?"
+horizontal_alignment = 1
+autowrap_mode = 3

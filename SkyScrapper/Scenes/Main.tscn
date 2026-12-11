@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dp4xb1tkcf8ws" path="res://Scenes/finish_line.tscn" id="6_jw32o"]
 [ext_resource type="PackedScene" uid="uid://ckoltjml3rtys" path="res://Scenes/Spike.tscn" id="6_v1gob"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pbw6q"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v1gob"]
 texture = ExtResource("1_idj7w")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -8, 8, 8, 8, 8, -8, -8, -8)
@@ -141,7 +141,7 @@ texture = ExtResource("1_idj7w")
 [sub_resource type="TileSet" id="TileSet_v1gob"]
 physics_layer_0/collision_layer = 2
 physics_layer_0/collision_mask = 2
-sources/0 = SubResource("TileSetAtlasSource_pbw6q")
+sources/0 = SubResource("TileSetAtlasSource_v1gob")
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ns6mf"]
 
